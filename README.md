@@ -74,3 +74,7 @@ pyproject.toml        Poetry deps + scripts (start-bots)
 ## License
 
 LGPL‑3.0. See `LICENSE`.
+
+## Credits
+
+Based on [Nachtalb/reverse_image_search_bot](https://github.com/Nachtalb/reverse_image_search_bot) by Nachtalb (LGPL-3.0, see `LICENSE`).
