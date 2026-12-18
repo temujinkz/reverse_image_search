@@ -48,13 +48,13 @@ class SearchEngine(metaclass=ABCMeta):
     cache_time: int = 172800
 
     @abstractmethod
-    def __init__(self, providers: dict[str, Provider[T_QueryData]] = {}):
+    def __init__(self, providers: dict[str, Provider[T_QueryData]] | None = None):
         if not all(
             hasattr(self, attr) for attr in ("name", "description", "pros", "cons", "credit_url", "query_url_template")
         ):
             raise NotImplementedError("All required attributes must be provided by the subclass.")
 
-        self.providers = providers
+        self.providers = providers if providers is not None else {}
         self.provider_lock = Lock()
 
     def _get_cached(self, query: frozenset[tuple[str, Any]]) -> SearchResult | None | bool:
